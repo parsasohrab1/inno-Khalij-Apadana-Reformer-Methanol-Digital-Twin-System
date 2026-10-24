@@ -33,6 +33,9 @@ def test_catalyst_time_to_threshold_and_interval():
     true = (100 - 65) / 0.0035 - t[-1]
     assert early <= est <= late and abs(est - true) < 0.1 * true
     assert catalyst.hours_to_threshold(t, np.full(t.size, 90.0)) is None
+    noise = 90 + np.random.default_rng(5).normal(0, 0.5, t.size)             # flat signal with noise: no significant decline
+    assert catalyst.hours_to_threshold(t, noise) is None
+    assert catalyst.hours_to_threshold(t, 80 + 0.001 * t) is None             # increasing
 
 
 def test_arrhenius_increases_with_temperature():
