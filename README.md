@@ -206,3 +206,9 @@ print(df.describe())
 - [Creep life estimation of reformer alloy using θ-projection method — Neuro-Fuzzy — ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S0308016123000558)
 - [Multiobjective Bayesian Optimization Framework for the Synthesis of Methanol from Syngas — ACS Omega](https://pubs.acs.org/doi/10.1021/acsomega.2c04919)
 - [US10308576 — Method for methanol synthesis](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10308576)
+
+---
+
+## Implementation status (TRL 4 scaffold)
+
+Branch `trl4-scaffold` adds `src/apadana_twin/` (creep damage and remaining life, catalyst trend, syngas module ratio, alerts, synthetic simulator), `tests/` (9 tests), CI, and [`docs/TRL.md`](docs/TRL.md) with the evidence and the limits. Run: `pip install -e ".[dev]" && pytest`.
