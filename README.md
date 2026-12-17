@@ -209,6 +209,6 @@ print(df.describe())
 
 ---
 
-## Implementation status (TRL 4 scaffold)
+## Implementation status (maturity level 5 on public data)
 
-Branch `trl4-scaffold` adds `src/apadana_twin/` (creep damage and remaining life, catalyst trend, syngas module ratio, alerts, synthetic simulator), `tests/` (9 tests), CI, and [`docs/TRL.md`](docs/TRL.md) with the evidence and the limits. Run: `pip install -e ".[dev]" && pytest`.
+`src/apadana_twin/` implements creep damage, catalyst trends, syngas module ratio, alerts, a joint recommendation loop, and a synthetic simulator for unit tests. Empirical validation on named public datasets is in [`docs/MATURITY.md`](docs/MATURITY.md). Reproduce: `pip install -e ".[dev]" && python3 scripts/run_study.py && pytest`.

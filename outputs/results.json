@@ -1,0 +1,95 @@
+{
+  "study": "eign-methanol-public-validation",
+  "generated": "2026-12-17",
+  "maturity_level": 5,
+  "reproduce": "python3 scripts/run_study.py",
+  "creep": {
+    "n_train": 132,
+    "n_test": 11,
+    "mape_hours": 18.382237396504426,
+    "baseline_mape_hours": 20.3808766955558,
+    "law": {
+      "A": 22883.42962304254,
+      "B": -4303.729281834387,
+      "C": 11.314100590043015
+    },
+    "dataset": {
+      "name": "Materials Cloud creep compilation (austenitic / Inconel, 750\u20131050 \u00b0C)",
+      "url": "https://doi.org/10.24435/materialscloud:99-xr",
+      "file": "Creep_Data.csv",
+      "sha256": "67b01863aeed235ef3ef0feed01a59f84510d67660d8df652927888d68b2b057",
+      "licence": "CC-BY dataset compilation from peer-reviewed sources",
+      "accessed": "2026-12-17"
+    }
+  },
+  "catalyst_deactivation": {
+    "n_runs": 5,
+    "n_train_labs": 3,
+    "conversion_trend_correlation": 0.18297740101458218,
+    "holdout_interval_coverage": 0.0,
+    "holdout_lab": [
+      "LaboratoryD"
+    ],
+    "baseline_mae_h": 0.4850551191749517,
+    "dataset": {
+      "name": "Round-robin CO2-to-methanol catalyst deactivation (Nature Catalysis 2026 supplementary)",
+      "url": "https://doi.org/10.5281/zenodo.20370161",
+      "file": "Fig2-5.zip",
+      "sha256": "ad1c731ebd030f6fec2584d8c4511883aa6b9de4754dcd8e06c10d088b1aef28",
+      "licence": "Zenodo record terms (research dataset)",
+      "accessed": "2026-12-17"
+    }
+  },
+  "syngas_compendium": {
+    "n_cu_rows": 353,
+    "fraction_in_wide_band": 0.8271954674220963,
+    "median_methanol_yield_pct": 2.84928,
+    "holdout_r2_yield": 0.056275867077934305,
+    "holdout_mape_yield_pct": 4.54846236160395,
+    "baseline_mape_yield_pct": 7.150346749788339,
+    "dataset": {
+      "name": "TheMeCat CO2-to-methanol catalyst compendium",
+      "url": "https://doi.org/10.5281/zenodo.17085762",
+      "file": "TheMeCat_v1.csv",
+      "sha256": "46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd",
+      "licence": "CC-BY 4.0",
+      "accessed": "2026-12-17"
+    }
+  },
+  "joint_loop": {
+    "n_scenarios": 3,
+    "recommendations": [
+      {
+        "module_ratio": 2.04,
+        "in_band": true,
+        "tube_level": "info",
+        "catalyst_level": "info",
+        "rationale": "both assets outside warning; hold current setpoint"
+      },
+      {
+        "module_ratio": 2.04,
+        "in_band": true,
+        "tube_level": "warning",
+        "catalyst_level": "info",
+        "rationale": "warning horizon; partial de-tune of module ratio"
+      },
+      {
+        "module_ratio": 2.0,
+        "in_band": true,
+        "tube_level": "info",
+        "catalyst_level": "critical",
+        "rationale": "critical asset horizon; bias to conservative module ratio"
+      }
+    ]
+  },
+  "baselines": {
+    "creep": "median rupture life per test temperature",
+    "catalyst": "median deactivation horizon by training laboratories"
+  },
+  "statistics": {
+    "creep_mape": 18.382237396504426,
+    "catalyst_deactivation_corr": 0.18297740101458218,
+    "themecat_yield_holdout_r2": 0.056275867077934305
+  },
+  "limits": "No Apadana historian data; creep tests are laboratory alloys analogous to reformer grades; catalyst file is CO2 hydrogenation, not on-site syngas-to-methanol DCS."
+}

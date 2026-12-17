@@ -1,12 +1,12 @@
 [project]
 name = "apadana-twin"
 version = "0.1.0"
-description = "Apadana reformer tube / methanol catalyst digital twin - TRL 4 components"
+description = "Reformer tube creep and methanol catalyst monitoring — public-data validation"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas"]
+dependencies = ["numpy", "pandas", "openpyxl"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
